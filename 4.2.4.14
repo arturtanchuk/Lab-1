@@ -1,0 +1,88 @@
+//1
+#include <iostream>
+using namespace std;
+
+int main() {
+    double side;
+    cout << "Введіть довжину сторони квадрата: ";
+    cin >> side;
+
+    if (side <= 0) {
+        cout << "Довжина сторони повинна бути додатньою." << endl;
+        return 1;
+    }
+    
+    double perimeter = 4 * side;
+    cout << "Периметр квадрата: " << perimeter << endl;
+
+    return 0;
+}
+
+//2 
+#include <iostream>
+using namespace std;
+
+int main() {
+    double side1, side2, side3;
+
+    // Зчитування довжин сторін трьох кубів
+    cout << "Введіть довжину сторони першого куба: ";
+    cin >> side1;
+
+    cout << "Введіть довжину сторони другого куба: ";
+    cin >> side2;
+
+    cout << "Введіть довжину сторони третього куба: ";
+    cin >> side3;
+
+    // Обчислення об'ємів (об'єм куба = сторона^3)
+    double volume1 = side1 * side1 * side1;
+    double volume2 = side2 * side2 * side2;
+    double volume3 = side3 * side3 * side3;
+
+    // Виведення результатів
+    cout << "Об’єм першого куба: " << volume1 << endl;
+    cout << "Об’єм другого куба: " << volume2 << endl;
+    cout << "Об’єм третього куба: " << volume3 << endl;
+
+    return 0;
+}
+
+//3
+#include <iostream>
+#include <vector>
+
+using namespace std;
+
+int main() {
+    int n; // кількість предметів
+    cout << "Введіть кількість предметів: ";
+    cin >> n;
+
+    if (n <= 0) {
+        cout << "Некоректна кількість" << endl;
+        return 1;
+    }
+
+    vector<double> grades(n);
+    double sum = 0;
+
+    // Зчитування оцінок
+    for (int i = 0; i < n; ++i) {
+        cout << "Введіть оцінку за предмет " << i + 1 << ": ";
+        cin >> grades[i];
+
+        // Перевірка на коректність оцінки
+        if (grades[i] < 0 || grades[i] > 12) {
+            cout << "Оцінка повинна бути в межах від 0 до 12" << endl;
+            return 1;
+        }
+
+        sum += grades[i];
+    }
+
+    double average = sum / n;
+    cout << "Середня оцінка: " << average << endl;
+
+    return 0;
+}

@@ -1,0 +1,51 @@
+#include <iostream>
+#include <cmath>
+#include <iomanip>
+
+using namespace std;
+
+int main() {
+    double a, b, c;
+    cout << "Введіть сторони трикутника a, b, c: ";
+    cin >> a >> b >> c;
+
+    double p = (a + b + c) / 2.0;
+
+    // Площа за формулою Герона
+    double S = sqrt(p * (p - a) * (p - b) * (p - c));
+
+    // Радіус вписаного кола
+    double r = S / p;
+
+    // Радіус описаного кола
+    double R = (a * b * c) / (4.0 * S);
+
+    // Висоти
+    double h_a = 2 * S / a;
+    double h_b = 2 * S / b;
+    double h_c = 2 * S / c;
+
+    // Медіани
+    double m_a = 0.5 * sqrt(2 * b*b + 2 * c*c - a*a);
+    double m_b = 0.5 * sqrt(2 * a*a + 2 * c*c - b*b);
+    double m_c = 0.5 * sqrt(2 * a*a + 2 * b*b - c*c);
+
+    // Кути у радіанах
+    double cosA = (b*b + c*c - a*a) / (2 * b * c);
+    double cosB = (a*a + c*c - b*b) / (2 * a * c);
+    double cosC = (a*a + b*b - c*c) / (2 * a * b);
+
+    double A = acos(cosA) * 180.0 / M_PI;
+    double B = acos(cosB) * 180.0 / M_PI;
+    double C = acos(cosC) * 180.0 / M_PI;
+
+    cout << fixed << setprecision(4);
+    cout << "Площа S = " << S << endl;
+    cout << "Радіуc вписаного кола r = " << r << endl;
+    cout << "Радіус описаного кола R = " << R << endl;
+    cout << "Висoти: h_a = " << h_a << ", h_b = " << h_b << ", h_c = " << h_c << endl;
+    cout << "Медіани: m_a = " << m_a << ", m_b = " << m_b << ", m_c = " << m_c << endl;
+    cout << "Кути (градуси): A = " << A << ", B = " << B << ", C = " << C << endl;
+
+    return 0;
+}

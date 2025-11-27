@@ -1,0 +1,46 @@
+#include <iostream>
+
+using namespace std;
+
+int main() {
+    double a, b;
+    char op;
+
+    cout << "Введіть перше число: ";
+    cin >> a;
+
+    cout << "Введіть операцію (+, -, *, /): ";
+    cin >> op;
+
+    cout << "Введіть друге число: ";
+    cin >> b;
+
+    double result;
+
+    switch (op) {
+        case '+':
+            result = a + b;
+            cout << "Результат: " << result << endl;
+            break;
+        case '-':
+            result = a - b;
+            cout << "Результат: " << result << endl;
+            break;
+        case '*':
+            result = a * b;
+            cout << "Результат: " << result << endl;
+            break;
+        case '/':
+            if (b != 0) {
+                result = a / b;
+                cout << "Результат: " << result << endl;
+            } else {
+                cout << "Помилка: ділення" << endl;
+            }
+            break;
+        default:
+            cout << "Невідома операція" << endl;
+    }
+
+    return 0;
+}
